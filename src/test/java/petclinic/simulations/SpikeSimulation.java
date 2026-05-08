@@ -15,6 +15,10 @@ public class SpikeSimulation extends Simulation {
                 // Nhoi cung luc 300 user vao luon 1 phat
                 atOnceUsers(300)
             )
-        ).protocols(HttpConfig.httpProtocol);
+        ).protocols(HttpConfig.httpProtocol)
+        .assertions(
+            global().responseTime().percentile3().lt(800), // Voi spike, chap nhan do tre cao hon mot chut
+            global().successfulRequests().percent().gt(95.0) // Voi spike, chap nhan fail rate 5%
+        );
     }
 }

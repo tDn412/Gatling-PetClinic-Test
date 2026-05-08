@@ -42,6 +42,12 @@ title %0
 @REM set %HOME% to equivalent of $HOME
 if "%HOME%" == "" (set "HOME=%HOMEDRIVE%%HOMEPATH%")
 
+@REM Force project-local Java for this repository (Gatling requires Java 11+)
+if exist "%~dp0jdk17\bin\java.exe" set "JAVA_HOME=%~dp0jdk17"
+for /d %%D in ("%~dp0jdk17\*") do (
+  if exist "%%~fD\bin\java.exe" set "JAVA_HOME=%%~fD"
+)
+
 @REM Execute a user defined script before this one
 if not "%MAVEN_SKIP_RC%" == "" goto skipRcPre
 @REM check for pre script, once with legacy .bat ending and once with .cmd ending

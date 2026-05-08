@@ -12,12 +12,16 @@ public class BasicLoadSimulation extends Simulation {
         // Bai test tai co ban (Normal Load)
         setUp(
             PetClinicScenarios.mainScn.injectOpen(
-                // Tang dan len 100 user trong vong 30 giay dau
+                // Tao tong cong 100 virtual users trong vong 30 giay dau de lam nong he thong
                 rampUsers(100).during(30),
                 
-                // Sau do giu nguyen muc 100 user/giay chay lien tuc trong 1 phut
+                // Sau do giu toc do 100 virtual users moi moi giay trong 1 phut
                 constantUsersPerSec(100).during(60)
             )
-        ).protocols(HttpConfig.httpProtocol);
+        ).protocols(HttpConfig.httpProtocol)
+        .assertions(
+            global().responseTime().percentile3().lt(500), // 95% request phai duoi 500ms
+            global().successfulRequests().percent().gt(99.0) // 99% request phai thanh cong
+        );
     }
 }
